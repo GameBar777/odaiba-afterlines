@@ -3,6 +3,8 @@ import { DB } from './data';
 import { newGame, start, choose, proceed, scene, visibleChoices, fill, clockLabel, quakeClock, isNight, resolveEnding, afterPieces, reportSummary, type Feedback } from './engine/engine';
 import type { State, PresetId } from './engine/types';
 import { save, load, clearSave, exportText, importText, prefs, setPrefs, addPlay, plays, type Prefs } from './platform/save';
+import { storeGet, storeSet } from './platform/store';
+import { PLICY, officialButton, bindOfficial } from './ui/officialLink';
 import { speak, stopSpeak, speakText, ttsSupported } from './platform/tts';
 import { cue, setSound, playBgm, moodFor, setBgm, MOODS, currentMood } from './platform/sound';
 import { sceneArt, artCaption } from './ui/art';
@@ -40,6 +42,7 @@ function title() {
       <button class="primary" id="new">はじめから</button>
       ${sv ? `<button id="cont">つづきから（${esc(sv.state.name)}・${esc(clockLabel(sv.state))}）</button>` : ''}
       <button id="enc">防災知識図鑑</button><button id="hist">プレイ履歴</button><button id="set">設定</button>
+      ${officialButton()}
     </div>
     ${ad('タイトル')}
     <p class="note">揺れの演出があります（画面の振動・暗転）。設定で弱められます。音は初期状態でミュートです。</p>
@@ -47,6 +50,7 @@ function title() {
   </main>`);
   on('#new', () => setup()); on('#cont', () => { S = load()!.state; lastFb = []; play(); });
   on('#enc', () => encyclopedia(title)); on('#hist', () => history(title)); on('#set', () => settings(title));
+  if (PLICY) bindOfficial(app);
 }
 
 function setup() {
@@ -193,16 +197,18 @@ function settings(back: () => void) {
     <h3>免責事項</h3><p class="disc">${DISCLAIMER}</p>
     <p class="note">背景イラストはAI生成イラスト（架空の場所のイメージ・実在施設の写真ではありません）で、読み込めない場合は自作SVGを表示します。登場人物の立ち絵はAI生成イラスト（架空の人物・実在人物とは無関係）です。実在の災害映像・写真は使用していません。</p>
     ${privacyLink()}
+    ${PLICY ? `<div class="btns">${officialButton()}</div>` : ''}
     <div class="btns"><button class="primary" id="b">戻る</button></div></main>`);
+  if (PLICY) bindOfficial(app);
   const g = (id: string) => app.querySelector('#' + id) as HTMLInputElement;
-  const upd = () => { P = { ...P, muted: g('mute').checked, volume: Number(g('vol').value), ads: g('ads').checked, portraits: g('pt').checked, bgm: g('bgm').checked, tts: g('ttsOn').checked }; setBgm(P.bgm); setPrefs(P); setSound(P.volume, P.muted); document.body.classList.toggle('calm', g('calm').checked); localStorage.setItem('odaiba-afterlines.calm', g('calm').checked ? '1' : ''); };
+  const upd = () => { P = { ...P, muted: g('mute').checked, volume: Number(g('vol').value), ads: g('ads').checked, portraits: g('pt').checked, bgm: g('bgm').checked, tts: g('ttsOn').checked }; setBgm(P.bgm); setPrefs(P); setSound(P.volume, P.muted); document.body.classList.toggle('calm', g('calm').checked); storeSet('odaiba-afterlines.calm', g('calm').checked ? '1' : ''); };
   ['mute', 'vol', 'ads', 'calm', 'pt'].forEach(id => g(id).addEventListener('change', upd));
   on('#exp', () => { const t = exportText(); (app.querySelector('#txt') as HTMLTextAreaElement).value = t; navigator.clipboard?.writeText(t).catch(() => {}); app.querySelector('#msg')!.textContent = t ? '書き出しました（クリップボードにもコピー）' : 'セーブがありません'; });
   on('#imp', () => { const f = importText((app.querySelector('#txt') as HTMLTextAreaElement).value); app.querySelector('#msg')!.textContent = f ? '読み込みました' : '読み込めませんでした（形式が違います）'; if (f) S = f.state; });
   on('#del', () => { if (confirm('セーブを削除しますか？')) { clearSave(); S = null; app.querySelector('#msg')!.textContent = '削除しました'; } });
   on('#b', back);
 }
-document.body.classList.toggle('calm', localStorage.getItem('odaiba-afterlines.calm') === '1');
+document.body.classList.toggle('calm', storeGet('odaiba-afterlines.calm') === '1');
 title();
 
 function bgImg(bg: string, tod: Parameters<typeof bgSrc>[1]): string {

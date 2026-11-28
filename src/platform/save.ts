@@ -1,5 +1,6 @@
 import type { State } from '../engine/types';
 import { SAVE_VERSION } from '../engine/engine';
+import { storeGet, storeSet, storeRemove } from './store';
 const KEY = 'odaiba-afterlines.save';
 const PREF = 'odaiba-afterlines.prefs';
 const PLAYS = 'odaiba-afterlines.plays';
@@ -17,13 +18,13 @@ export function migrate(raw: unknown): SaveFile | null {
   st.timeline ??= []; st.photos ??= []; st.info ??= []; st.helped ??= [];
   return { app: 'odaiba-afterlines', v: SAVE_VERSION, savedAt: f.savedAt ?? new Date().toISOString(), state: st };
 }
-export function save(s: State) { const f: SaveFile = { app: 'odaiba-afterlines', v: SAVE_VERSION, savedAt: new Date().toISOString(), state: s }; localStorage.setItem(KEY, JSON.stringify(f)); }
-export function load(): SaveFile | null { try { return migrate(JSON.parse(localStorage.getItem(KEY) ?? 'null')); } catch { return null; } }
-export function clearSave() { localStorage.removeItem(KEY); }
-export function exportText(): string { return localStorage.getItem(KEY) ?? ''; }
-export function importText(t: string): SaveFile | null { try { const f = migrate(JSON.parse(t)); if (f) localStorage.setItem(KEY, JSON.stringify(f)); return f; } catch { return null; } }
-export function prefs(): Prefs { try { return { ...defaultPrefs, ...JSON.parse(localStorage.getItem(PREF) ?? '{}') }; } catch { return { ...defaultPrefs }; } }
-export function setPrefs(p: Prefs) { localStorage.setItem(PREF, JSON.stringify(p)); }
+export function save(s: State) { const f: SaveFile = { app: 'odaiba-afterlines', v: SAVE_VERSION, savedAt: new Date().toISOString(), state: s }; storeSet(KEY, JSON.stringify(f)); }
+export function load(): SaveFile | null { try { return migrate(JSON.parse(storeGet(KEY) ?? 'null')); } catch { return null; } }
+export function clearSave() { storeRemove(KEY); }
+export function exportText(): string { return storeGet(KEY) ?? ''; }
+export function importText(t: string): SaveFile | null { try { const f = migrate(JSON.parse(t)); if (f) storeSet(KEY, JSON.stringify(f)); return f; } catch { return null; } }
+export function prefs(): Prefs { try { return { ...defaultPrefs, ...JSON.parse(storeGet(PREF) ?? '{}') }; } catch { return { ...defaultPrefs }; } }
+export function setPrefs(p: Prefs) { storeSet(PREF, JSON.stringify(p)); }
 export interface PlayRecord { at: string; preset: string; ending: string; title: string; dead: boolean; t: number }
-export function plays(): PlayRecord[] { try { return JSON.parse(localStorage.getItem(PLAYS) ?? '[]'); } catch { return []; } }
-export function addPlay(r: PlayRecord) { const p = plays(); p.unshift(r); localStorage.setItem(PLAYS, JSON.stringify(p.slice(0, 50))); }
+export function plays(): PlayRecord[] { try { return JSON.parse(storeGet(PLAYS) ?? '[]'); } catch { return []; } }
+export function addPlay(r: PlayRecord) { const p = plays(); p.unshift(r); storeSet(PLAYS, JSON.stringify(p.slice(0, 50))); }

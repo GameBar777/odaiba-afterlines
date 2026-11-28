@@ -13,6 +13,7 @@ async function run(label, viewport, preset, pick, shots) {
   await page.addInitScript(() => localStorage.setItem('odaiba-afterlines.calm', '1'));
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.waitForSelector('#new');
+  ok(`${label}: no PLiCy-only official button on the Pages build`, (await page.locator('#official').count()) === 0 && !(await page.content()).includes('公式サイトで遊ぶ'));
   ok(`${label}: disclaimer on title`, (await page.textContent('#disc')).includes(DISC));
   if (shots) await page.screenshot({ path: `${OUT}/${label}-01-title.png` });
   await page.click('#new');
