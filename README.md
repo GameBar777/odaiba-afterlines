@@ -31,3 +31,8 @@ npm run counts                     # docs/counts.json を更新
 - 開発: GitHub リポジトリが正本。`git clone https://github.com/GameBar777/odaiba-afterlines`。
 
 ドキュメント: docs/ 以下（SPEC, SCENARIO, SOURCES, KNOWLEDGE_DB, ENDINGS, TEST_RESULTS, RIGHTS, REVENUE_SIM, MARKETING, USER_ACTIONS, KNOWN_ISSUES, COUNTS）。
+
+## ポータル（PLiCy）向けビルド
+`VITE_PORTAL=plicy BASE_PATH=./ npx vite build --outDir /tmp/odaiba-plicy` で、タイトル／設定に「公式サイトで遊ぶ」ボタン（公式サイトURLのコピー・新しいタブで開く・QRコード）が付く版を作れます。通常の GitHub Pages 版（フラグなし）にはボタンは出ません。
+配布ZIPにする場合は、`index.html` から GoatCounter の `<script>` を取り除いてください（外部アクセス解析なし）。QRコードは `scripts/gen-qr.ts` で事前生成した埋め込みSVGで、実行時に外部通信しません。
+検証: `node scripts/e2e-plicy.mjs <ビルドdir> [スクリーンショットdir]`（PLiCy を模した iframe sandbox で確認）。

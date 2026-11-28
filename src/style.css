@@ -52,3 +52,15 @@ body.calm .scene{animation:none!important}body.calm .scene::after{display:none}
 .art .cap{position:absolute;left:8px;top:8px;z-index:2;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
 .art .tts{position:absolute;right:8px;top:8px;z-index:2;font-size:12px;padding:4px 10px;border-radius:12px;background:#fffd;border:1px solid #8888}
 .privacy a{color:var(--blue);text-decoration:underline}
+/* PLiCy 版のみ表示される公式サイト案内（officialLink.ts） */
+button.official{background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700}
+.op-back{position:fixed;inset:0;z-index:100;background:rgba(20,22,28,.62);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.op-card{background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;width:min(520px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.op-card h2{margin:0 0 6px;font-size:1.15rem}.op-lead{margin:0 0 10px;font-size:.92rem}
+.op-url-l{display:block;font-size:.8rem;color:var(--mut);margin-bottom:4px}
+.op-url{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;word-break:break-all;resize:none;padding:8px 10px;border:2px solid var(--blue);border-radius:10px;background:#f5f9ff;color:var(--ink);user-select:all;-webkit-user-select:all}
+.op-btns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.op-btns button{flex:1;min-width:120px}
+.op-msg{min-height:1.4em;margin:0 0 6px;font-size:.88rem}.op-msg.ok{color:#1b7a3a}.op-msg.ng{color:#b3261e}
+.op-qr{width:min(190px,52vw);aspect-ratio:1;margin:4px auto;background:#fff;border:1px solid #ddd;border-radius:8px;padding:2px}.op-qr svg{width:100%;height:100%;display:block}
+.op-note{text-align:center;font-size:.8rem;color:var(--mut);margin:4px 0}
+@media (max-height:560px){.op-qr{width:130px}}
