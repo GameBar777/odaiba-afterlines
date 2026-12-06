@@ -4,7 +4,7 @@ import { newGame, start, choose, proceed, scene, visibleChoices, fill, clockLabe
 import type { State, PresetId } from './engine/types';
 import { save, load, clearSave, exportText, importText, prefs, setPrefs, addPlay, plays, type Prefs } from './platform/save';
 import { storeGet, storeSet } from './platform/store';
-import { PLICY, officialButton, bindOfficial } from './ui/officialLink';
+import { PLICY, officialButton, bindOfficial, guideLink, bindGuide } from './ui/officialLink';
 import { speak, stopSpeak, speakText, ttsSupported } from './platform/tts';
 import { cue, setSound, playBgm, moodFor, setBgm, MOODS, currentMood } from './platform/sound';
 import { sceneArt, artCaption } from './ui/art';
@@ -174,8 +174,9 @@ function ending() {
     <h3>あなたが知らなかったこと（その頃）</h3><ul>${s.timeline.map(t => `<li><small>${esc(clockLabel(s, t.t))}</small> ${esc(t.text)}</li>`).join('')}</ul>
     <p class="disc">${DISCLAIMER}</p></section>
     ${ad('タイトル前')}
-    <div class="btns"><button class="primary" id="again">もう一度（別の選択で）</button><button id="enc">図鑑を見る</button><button id="ttl">タイトルへ</button></div></main>`);
+    <div class="btns">${guideLink()}<button class="primary" id="again">もう一度（別の選択で）</button><button id="enc">図鑑を見る</button><button id="ttl">タイトルへ</button></div></main>`);
   on('#again', () => { clearSave(); setup(); }); on('#enc', () => encyclopedia(ending)); on('#ttl', () => { clearSave(); title(); });
+  bindGuide(app);
 }
 function encyclopedia(back: () => void) { h(`<main class="page">${knowList(null)}<h3>出典一覧</h3><ul class="src">${DB.sources.map(x => `<li>${esc(x.publisher)}「${esc(x.title)}」${esc(x.date)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a> <small>確認：${esc(x.checked)}</small></li>`).join('')}</ul><p class="note">「要監修」は専門家の監修を受けていない記述です。内容は公式資料で確認してください。</p><div class="btns"><button id="b">戻る</button></div></main>`); on('#b', back); }
 function history(back: () => void) { const p = plays(); h(`<main class="page"><h2>プレイ履歴</h2><ul>${p.map(r => `<li>${esc(new Date(r.at).toLocaleString('ja-JP'))} ${esc(DB.presets[r.preset as PresetId]?.label ?? r.preset)}：${esc(r.title)}${r.dead ? ' 🕊' : ''}</li>`).join('') || '<li>まだありません</li>'}</ul><div class="btns"><button id="b">戻る</button></div></main>`); on('#b', back); }

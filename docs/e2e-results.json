@@ -1,7 +1,12 @@
 {
-  "at": "2026-10-31T09:06:37.170Z",
-  "base": "http://localhost:4291/",
+  "at": "2026-12-06T23:09:38.796Z",
+  "base": "http://127.0.0.1:4177/",
   "results": [
+    {
+      "name": "mobile: no PLiCy-only official button on the Pages build",
+      "pass": true,
+      "info": ""
+    },
     {
       "name": "mobile: disclaimer on title",
       "pass": true,
@@ -16,6 +21,16 @@
       "name": "mobile: report has disclaimer",
       "pass": true,
       "info": "決めておいた場所"
+    },
+    {
+      "name": "mobile: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
     },
     {
       "name": "mobile: settings has disclaimer",
@@ -33,19 +48,34 @@
       "info": ""
     },
     {
+      "name": "mobile-student: no PLiCy-only official button on the Pages build",
+      "pass": true,
+      "info": ""
+    },
+    {
       "name": "mobile-student: disclaimer on title",
       "pass": true,
       "info": ""
     },
     {
-      "name": "mobile-student: reached ending in 114 steps",
+      "name": "mobile-student: reached ending in 65 steps",
       "pass": true,
       "info": ""
     },
     {
       "name": "mobile-student: report has disclaimer",
       "pass": true,
-      "info": "声は、届いた"
+      "info": "あの日の人"
+    },
+    {
+      "name": "mobile-student: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile-student: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
     },
     {
       "name": "mobile-student: settings has disclaimer",
@@ -59,6 +89,11 @@
     },
     {
       "name": "mobile-student: no console errors",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile-parent: no PLiCy-only official button on the Pages build",
       "pass": true,
       "info": ""
     },
@@ -78,6 +113,16 @@
       "info": "帰れなかった日"
     },
     {
+      "name": "mobile-parent: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile-parent: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
+    },
+    {
       "name": "mobile-parent: settings has disclaimer",
       "pass": true,
       "info": ""
@@ -89,6 +134,11 @@
     },
     {
       "name": "mobile-parent: no console errors",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "desktop: no PLiCy-only official button on the Pages build",
       "pass": true,
       "info": ""
     },
@@ -108,6 +158,16 @@
       "info": "隣にいない季節"
     },
     {
+      "name": "desktop: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "desktop: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
+    },
+    {
       "name": "desktop: settings has disclaimer",
       "pass": true,
       "info": ""
@@ -123,12 +183,17 @@
       "info": ""
     },
     {
+      "name": "mobile-d1: no PLiCy-only official button on the Pages build",
+      "pass": true,
+      "info": ""
+    },
+    {
       "name": "mobile-d1: disclaimer on title",
       "pass": true,
       "info": ""
     },
     {
-      "name": "mobile-d1: reached ending in 65 steps",
+      "name": "mobile-d1: reached ending in 72 steps",
       "pass": true,
       "info": ""
     },
@@ -136,6 +201,16 @@
       "name": "mobile-d1: report has disclaimer",
       "pass": true,
       "info": "声は、届いた"
+    },
+    {
+      "name": "mobile-d1: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile-d1: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
     },
     {
       "name": "mobile-d1: settings has disclaimer",
@@ -153,12 +228,17 @@
       "info": ""
     },
     {
+      "name": "mobile-death: no PLiCy-only official button on the Pages build",
+      "pass": true,
+      "info": ""
+    },
+    {
       "name": "mobile-death: disclaimer on title",
       "pass": true,
       "info": ""
     },
     {
-      "name": "mobile-death: reached ending in 72 steps",
+      "name": "mobile-death: reached ending in 57 steps",
       "pass": true,
       "info": ""
     },
@@ -166,6 +246,16 @@
       "name": "mobile-death: report has disclaimer",
       "pass": true,
       "info": "声は、届いた"
+    },
+    {
+      "name": "mobile-death: ending has official how-to-play guide link",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile-death: guide is a target=_blank rel=noopener anchor",
+      "pass": true,
+      "info": "{\"tag\":\"A\",\"href\":\"https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html\",\"target\":\"_blank\",\"rel\":\"noopener\"}"
     },
     {
       "name": "mobile-death: settings has disclaimer",

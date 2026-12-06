@@ -5,6 +5,8 @@ const BASE = process.argv[2] || 'http://localhost:4190/';
 const OUT = 'docs/screenshots'; mkdirSync(OUT, { recursive: true });
 const results = []; const ok = (name, pass, info = '') => { results.push({ name, pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info ? ' — ' + info : '')); };
 const DISC = '本作は防災教育を目的としたシミュレーションゲームです。';
+const GUIDE_URL = 'https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html';
+const GUIDE_LABEL = '遊び方・防災ガイド（公式サイト）';
 const browser = await chromium.launch();
 async function run(label, viewport, preset, pick, shots) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, locale: 'ja-JP', hasTouch: label.startsWith('mobile'), isMobile: label.startsWith('mobile') });
@@ -38,7 +40,15 @@ async function run(label, viewport, preset, pick, shots) {
   if (reached) {
     const title = await page.textContent('.ending h1');
     ok(`${label}: report has disclaimer`, (await page.textContent('.report')).includes(DISC), title);
-    if (shots) await page.screenshot({ path: `${OUT}/${label}-08-ending.png`, fullPage: true });
+    const g = page.locator('#guide');
+    ok(`${label}: ending has official how-to-play guide link`, (await g.count()) === 1 && (await g.textContent()) === GUIDE_LABEL);
+    const gtag = await g.evaluate(el => ({ tag: el.tagName, href: el.getAttribute('href'), target: el.getAttribute('target'), rel: el.getAttribute('rel') }));
+    ok(`${label}: guide is a target=_blank rel=noopener anchor`, gtag.tag === 'A' && gtag.href === GUIDE_URL && gtag.target === '_blank' && (gtag.rel || '').split(/\s+/).includes('noopener'), JSON.stringify(gtag));
+    if (shots) {
+      await g.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${OUT}/${label}-08-ending.png`, fullPage: true });
+      await page.screenshot({ path: `${OUT}/ending_guide_link_${label}.png`, fullPage: true });
+    }
     // save survives reload? (ending clears on navigation only) -> test settings + export
     await page.click('#ttl'); await page.click('#set');
     ok(`${label}: settings has disclaimer`, (await page.textContent('main')).includes(DISC));
