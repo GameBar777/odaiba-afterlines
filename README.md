@@ -32,7 +32,10 @@ npm run counts                     # docs/counts.json を更新
 
 ドキュメント: docs/ 以下（SPEC, SCENARIO, SOURCES, KNOWLEDGE_DB, ENDINGS, TEST_RESULTS, RIGHTS, REVENUE_SIM, MARKETING, USER_ACTIONS, KNOWN_ISSUES, COUNTS）。
 
+## 公式ガイドへの導線
+エンディング画面（全10種の結末と防災判断レポートを含む最終画面）に、「遊び方・防災ガイド（公式サイト）」へのリンクがあります。先は公式サイトの案内ページ（https://gamebar777.github.io/guides/odaiba-afterlines/how-to-play.html）です。ゲーム内に広告やアフィリエイトは置きません。GitHub Pages 版では `target="_blank" rel="noopener"` の通常リンクです。
+
 ## ポータル（PLiCy）向けビルド
-`VITE_PORTAL=plicy BASE_PATH=./ npx vite build --outDir /tmp/odaiba-plicy` で、タイトル／設定に「公式サイトで遊ぶ」ボタン（公式サイトURLのコピー・新しいタブで開く・QRコード）が付く版を作れます。通常の GitHub Pages 版（フラグなし）にはボタンは出ません。
+`VITE_PORTAL=plicy BASE_PATH=./ npx vite build --outDir /tmp/odaiba-plicy` で、タイトル／設定に「公式サイトで遊ぶ」ボタン、エンディングに「遊び方・防災ガイド（公式サイト）」ボタンが付く版を作れます。いずれも公式サイトURL（プレイページ／ガイド）のコピー・新しいタブで開く・QRコードの案内パネルです。通常の GitHub Pages 版（フラグなし）に「公式サイトで遊ぶ」ボタンは出ません。
 配布ZIPにする場合は、`index.html` から GoatCounter の `<script>` を取り除いてください（外部アクセス解析なし）。QRコードは `scripts/gen-qr.ts` で事前生成した埋め込みSVGで、実行時に外部通信しません。
-検証: `node scripts/e2e-plicy.mjs <ビルドdir> [スクリーンショットdir]`（PLiCy を模した iframe sandbox で確認）。
+検証: `node scripts/e2e-plicy.mjs <ビルドdir> [スクリーンショットdir] [Pages版のURL]`（PLiCy を模した iframe sandbox で確認）。

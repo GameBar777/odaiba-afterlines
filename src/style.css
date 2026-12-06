@@ -52,8 +52,9 @@ body.calm .scene{animation:none!important}body.calm .scene::after{display:none}
 .art .cap{position:absolute;left:8px;top:8px;z-index:2;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
 .art .tts{position:absolute;right:8px;top:8px;z-index:2;font-size:12px;padding:4px 10px;border-radius:12px;background:#fffd;border:1px solid #8888}
 .privacy a{color:var(--blue);text-decoration:underline}
-/* PLiCy 版のみ表示される公式サイト案内（officialLink.ts） */
-button.official{background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700}
+/* 公式サイト／公式ガイド案内（officialLink.ts）。a は Pages 版のガイドリンク、button は PLiCy 版のパネル起動 */
+button.official,a.official{background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;text-decoration:none;text-align:center}
+a.official{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 14px;min-height:48px;font:inherit;cursor:pointer;box-sizing:border-box}
 .op-back{position:fixed;inset:0;z-index:100;background:rgba(20,22,28,.62);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
 .op-card{background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;width:min(520px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 32px rgba(0,0,0,.35)}
 .op-card h2{margin:0 0 6px;font-size:1.15rem}.op-lead{margin:0 0 10px;font-size:.92rem}
